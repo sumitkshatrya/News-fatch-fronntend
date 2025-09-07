@@ -15,18 +15,18 @@ const capitalizeFirstLetter = (string) => {
     return string.charAt(0).toUpperCase() + string.slice(1);
 }
 
-const updateNews = async() => {
-props.setProgress(10);
-const url= `https://newsapi.org/v2/top-headlines?country=${props.country}&category=${props.category}&apiKey=24fe896eff3a48aa925f159e3d5f7049&page=${page}&pageSize=${props.pageSize}`;
+const updateNews = async () => {
+  props.setProgress(10);
+  const url = `http://localhost:5000/api/news?country=${props.country}&category=${props.category}&page=${page}&pageSize=${props.pageSize}`;
   setLoading(true);
   let data = await fetch(url);
   props.setProgress(30);
-  let parsedData = await data.json()
+  let parsedData = await data.json();
   props.setProgress(70);
-  setArticles(parsedData.articles)
-  setTotalResults(parsedData.totalResults)
-  setLoading(false)
-props.setProgress(100);
+  setArticles(parsedData.articles || []);
+  setTotalResults(parsedData.totalResults || 0);
+  setLoading(false);
+  props.setProgress(100);
 };
 
 useEffect(() =>{
@@ -36,13 +36,13 @@ useEffect(() =>{
 
 
 const fetchMoreData = async () => {
-    const url= `https://newsapi.org/v2/top-headlines?country=${props.country}&category=${props.category}&apiKey=24fe896eff3a48aa925f159e3d5f7049&page=${page+1}&pageSize=${props.pageSize}`;
-  setPage(page +1) 
+  const url = `http://localhost:5000/api/news?country=${props.country}&category=${props.category}&page=${page+1}&pageSize=${props.pageSize}`;
+  setPage(page + 1);
   let data = await fetch(url);
-  let parsedData = await data.json()
-  setArticles(articles.concat(parsedData.articles))
-  setTotalResults(parsedData.totalResults)
-  };
+  let parsedData = await data.json();
+  setArticles(articles.concat(parsedData.articles || []));
+  setTotalResults(parsedData.totalResults || 0);
+};
 
     return (
       <>
