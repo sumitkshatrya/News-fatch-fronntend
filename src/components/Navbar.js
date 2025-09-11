@@ -1,4 +1,4 @@
-import React from 'react'
+
 import {Link} from "react-router-dom";
 
  const Navbar = () =>{
@@ -6,22 +6,22 @@ import {Link} from "react-router-dom";
           <div>
             <nav className="navbar fixed-top navbar-expand-lg navbar-dark bg-dark">
       <div className="container-fluid">
-        <Link className="navbar-brand" to="/">NewsMonkey</Link>
+        <Link className="navbar-brand fs-4" to="/">NewsMonkey</Link>
         <button className="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarSupportedContent" aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
           <span className="navbar-toggler-icon"></span>
         </button>
         <div className="collapse navbar-collapse" id="navbarSupportedContent">
           <ul className="navbar-nav me-auto mb-2 mb-lg-0">
             <li className="nav-item">
-              <Link className="nav-link" aria-current="page" to="/">Home</Link>
+              <Link className="nav-link fs-5" aria-current="page" to="/">Home</Link>
             </li>
-            <li className="nav-item"><Link className="nav-link" to="business">Business</Link></li>
-            <li className="nav-item"><Link className="nav-link" to="/entertainment">Entertainment</Link></li>
-            <li className="nav-item"><Link className="nav-link" to="/general">General</Link></li>
-            <li className="nav-item"><Link className="nav-link" to="/health">Health</Link></li>
-            <li className="nav-item"><Link className="nav-link" to="/science">Science</Link></li>
-            <li className="nav-item"><Link className="nav-link" to="/sports">Sports</Link></li>
-            <li className="nav-item"><Link className="nav-link" to="/technology">Technology</Link></li>
+            <li className="nav-item"><Link className="nav-link fs-5" to="business">Business</Link></li>
+            <li className="nav-item"><Link className="nav-link fs-5" to="/entertainment">Entertainment</Link></li>
+            <li className="nav-item"><Link className="nav-link fs-5" to="/general">General</Link></li>
+            <li className="nav-item"><Link className="nav-link fs-5" to="/health">Health</Link></li>
+            <li className="nav-item"><Link className="nav-link fs-5" to="/science">Science</Link></li>
+            <li className="nav-item"><Link className="nav-link fs-5" to="/sports">Sports</Link></li>
+            <li className="nav-item"><Link className="nav-link fs-5" to="/technology">Technology</Link></li>
           </ul>
         </div>
       </div>
